@@ -202,11 +202,23 @@ class FieldMetadata:
     wraps: Optional[str] = None
     # Is the field optional
     optional: Optional[bool] = False
+    # JSON name for the field
+    json_name: Optional[str] = None
 
     @staticmethod
     def get(field: dataclasses.Field) -> "FieldMetadata":
         """Returns the field metadata for a dataclass field."""
         return field.metadata["betterproto"]
+
+
+@dataclasses.dataclass(frozen=True)
+class EnumMetadata:
+  json_name: Optional[str] = None
+
+  @staticmethod
+  def get(enum: Enum) -> "EnumMetadata":
+    return enum.metadata["betterproto"]
+
 
 
 def dataclass_field(
@@ -217,13 +229,14 @@ def dataclass_field(
     group: Optional[str] = None,
     wraps: Optional[str] = None,
     optional: bool = False,
+    json_name: Optional[str] = None,
 ) -> dataclasses.Field:
     """Creates a dataclass field with attached protobuf metadata."""
     return dataclasses.field(
         default=None if optional else PLACEHOLDER,  # type: ignore
         metadata={
             "betterproto": FieldMetadata(
-                number, proto_type, map_types, group, wraps, optional
+                number, proto_type, map_types, group, wraps, optional, json_name
             )
         },
     )

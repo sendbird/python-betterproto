@@ -1683,6 +1683,7 @@ class EnumValueOptions(betterproto.Message):
      out when using debug formats, e.g. when the field contains sensitive
      credentials.
     """
+    json_name: str = betterproto.string_field(50001)
 
     uninterpreted_option: List["UninterpretedOption"] = betterproto.message_field(999)
     """The parser stores options it doesn't recognize here. See above."""

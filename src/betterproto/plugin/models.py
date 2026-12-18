@@ -525,6 +525,11 @@ class FieldCompiler(MessageCompiler):
         return self.proto_obj.name
 
     @property
+    def json_name(self) -> str:
+      """JSON name."""
+      return self.proto_obj.json_name
+
+    @property
     def py_type(self) -> str:
         """String representation of Python type."""
         if self.proto_obj.type in PROTO_FLOAT_TYPES:
@@ -650,6 +655,7 @@ class EnumDefinitionCompiler(MessageCompiler):
         name: str
         value: int
         comment: str
+        json_name: str
 
     def __post_init__(self) -> None:
         # Get entries/allowed values for this Enum
@@ -662,6 +668,7 @@ class EnumDefinitionCompiler(MessageCompiler):
                 comment=get_comment(
                     proto_file=self.source_file, path=self.path + [2, entry_number]
                 ),
+                json_name=self.proto_obj.value[entry_number].options.json_name,
             )
             for entry_number, entry_proto_value in enumerate(self.proto_obj.value)
         ]
